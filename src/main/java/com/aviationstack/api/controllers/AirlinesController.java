@@ -34,7 +34,6 @@ public final class AirlinesController extends BaseController {
 
     /**
      * Retrieve airline data.
-     * @param  accessKey  Required parameter: Your AviationStack API access key
      * @param  limit  Optional parameter: Number of results to return
      * @param  offset  Optional parameter: Number of results to skip
      * @param  iataCode  Optional parameter: IATA code of the airline
@@ -45,19 +44,16 @@ public final class AirlinesController extends BaseController {
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
     public AirlineResponse getAirlines(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String iataCode,
             final String icaoCode,
             final String countryCode) throws ApiException, IOException {
-        return prepareGetAirlinesRequest(accessKey, limit, offset, iataCode, icaoCode,
-                countryCode).execute();
+        return prepareGetAirlinesRequest(limit, offset, iataCode, icaoCode, countryCode).execute();
     }
 
     /**
      * Retrieve airline data.
-     * @param  accessKey  Required parameter: Your AviationStack API access key
      * @param  limit  Optional parameter: Number of results to return
      * @param  offset  Optional parameter: Number of results to skip
      * @param  iataCode  Optional parameter: IATA code of the airline
@@ -66,15 +62,13 @@ public final class AirlinesController extends BaseController {
      * @return    Returns the AirlineResponse response from the API call
      */
     public CompletableFuture<AirlineResponse> getAirlinesAsync(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String iataCode,
             final String icaoCode,
             final String countryCode) {
         try {
-            return prepareGetAirlinesRequest(accessKey, limit, offset, iataCode, icaoCode,
-            countryCode).executeAsync();
+            return prepareGetAirlinesRequest(limit, offset, iataCode, icaoCode, countryCode).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
@@ -84,7 +78,6 @@ public final class AirlinesController extends BaseController {
      * Builds the ApiCall object for getAirlines.
      */
     private ApiCall<AirlineResponse, ApiException> prepareGetAirlinesRequest(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String iataCode,
@@ -95,8 +88,6 @@ public final class AirlinesController extends BaseController {
                 .requestBuilder(requestBuilder -> requestBuilder
                         .server(Server.ENUM_DEFAULT.value())
                         .path("/v1/airlines")
-                        .queryParam(param -> param.key("access_key")
-                                .value(accessKey))
                         .queryParam(param -> param.key("limit")
                                 .value((limit != null) ? limit : 100).isRequired(false))
                         .queryParam(param -> param.key("offset")

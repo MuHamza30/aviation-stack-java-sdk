@@ -13,13 +13,23 @@ Install the SDK by adding the following dependency in your project's pom.xml fil
 ```xml
 <dependency>
   <groupId>io.sdks</groupId>
-  <artifactId>aviation-stack-sdk</artifactId>
+  <artifactId>apimatic-aviation-stack-sdk</artifactId>
   <version>1.0.0</version>
 </dependency>
 ```
 
 You can also view the package at:
-https://central.sonatype.com/artifact/io.sdks/aviation-stack-sdk/1.0.0
+https://central.sonatype.com/artifact/io.sdks/apimatic-aviation-stack-sdk/1.0.0
+
+## Test the SDK
+
+The generated code and the server can be tested using automatically generated test cases.
+JUnit is used as the testing framework and test runner.
+
+In Eclipse, for running the tests do the following:
+
+1. Select the project AviationstackLib from the package explorer.
+2. Select `Run -> Run as -> JUnit Test` or use `Alt + Shift + X` followed by `T` to run the Tests.
 
 ## Initialize the API Client
 
@@ -40,14 +50,19 @@ import com.aviationstack.api.authentication.CustomQueryAuthenticationModel;
 import com.aviationstack.api.exceptions.ApiException;
 import java.io.IOException;
 
-AviationstackClient client = new AviationstackClient.Builder()
-    .httpClientConfig(configBuilder -> configBuilder
-            .timeout(0))
-    .customQueryAuthenticationCredentials(new CustomQueryAuthenticationModel.Builder(
-            "access_key"
-        )
-        .build())
-    .build();
+public class Program {
+    public static void main(String[] args) {
+        AviationstackClient client = new AviationstackClient.Builder()
+            .httpClientConfig(configBuilder -> configBuilder
+                    .timeout(0))
+            .customQueryAuthenticationCredentials(new CustomQueryAuthenticationModel.Builder(
+                    "access_key"
+                )
+                .build())
+            .build();
+
+    }
+}
 ```
 
 ## Authorization
@@ -77,6 +92,8 @@ This API uses the following authentication schemes.
 * [Configuration Interface](https://www.github.com/MuHamza30/aviation-stack-java-sdk/tree/1.0.0/doc/configuration-interface.md)
 * [HttpClientConfiguration](https://www.github.com/MuHamza30/aviation-stack-java-sdk/tree/1.0.0/doc/http-client-configuration.md)
 * [HttpClientConfiguration.Builder](https://www.github.com/MuHamza30/aviation-stack-java-sdk/tree/1.0.0/doc/http-client-configuration-builder.md)
+* [HttpProxyConfiguration](https://www.github.com/MuHamza30/aviation-stack-java-sdk/tree/1.0.0/doc/http-proxy-configuration.md)
+* [HttpProxyConfiguration.Builder](https://www.github.com/MuHamza30/aviation-stack-java-sdk/tree/1.0.0/doc/http-proxy-configuration-builder.md)
 
 ### HTTP
 

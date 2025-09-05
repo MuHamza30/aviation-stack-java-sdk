@@ -34,7 +34,6 @@ public final class TaxesController extends BaseController {
 
     /**
      * Retrieve aviation tax data.
-     * @param  accessKey  Required parameter: Your AviationStack API access key
      * @param  limit  Optional parameter: Number of results to return
      * @param  offset  Optional parameter: Number of results to skip
      * @param  iataCode  Optional parameter: IATA code
@@ -43,28 +42,25 @@ public final class TaxesController extends BaseController {
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
     public TaxResponse getTaxes(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String iataCode) throws ApiException, IOException {
-        return prepareGetTaxesRequest(accessKey, limit, offset, iataCode).execute();
+        return prepareGetTaxesRequest(limit, offset, iataCode).execute();
     }
 
     /**
      * Retrieve aviation tax data.
-     * @param  accessKey  Required parameter: Your AviationStack API access key
      * @param  limit  Optional parameter: Number of results to return
      * @param  offset  Optional parameter: Number of results to skip
      * @param  iataCode  Optional parameter: IATA code
      * @return    Returns the TaxResponse response from the API call
      */
     public CompletableFuture<TaxResponse> getTaxesAsync(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String iataCode) {
         try {
-            return prepareGetTaxesRequest(accessKey, limit, offset, iataCode).executeAsync();
+            return prepareGetTaxesRequest(limit, offset, iataCode).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
@@ -74,7 +70,6 @@ public final class TaxesController extends BaseController {
      * Builds the ApiCall object for getTaxes.
      */
     private ApiCall<TaxResponse, ApiException> prepareGetTaxesRequest(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String iataCode) {
@@ -83,8 +78,6 @@ public final class TaxesController extends BaseController {
                 .requestBuilder(requestBuilder -> requestBuilder
                         .server(Server.ENUM_DEFAULT.value())
                         .path("/v1/taxes")
-                        .queryParam(param -> param.key("access_key")
-                                .value(accessKey))
                         .queryParam(param -> param.key("limit")
                                 .value((limit != null) ? limit : 100).isRequired(false))
                         .queryParam(param -> param.key("offset")

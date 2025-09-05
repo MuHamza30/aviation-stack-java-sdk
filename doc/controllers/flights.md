@@ -17,7 +17,6 @@ Retrieve real-time and historical flight data
 
 ```java
 CompletableFuture<FlightResponse> getFlightsAsync(
-    final String accessKey,
     final Integer limit,
     final Integer offset,
     final String flightIata,
@@ -37,7 +36,6 @@ CompletableFuture<FlightResponse> getFlightsAsync(
 
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `accessKey` | `String` | Query, Required | Your AviationStack API access key |
 | `limit` | `Integer` | Query, Optional | Number of results to return (max 1000)<br><br>**Default**: `100` |
 | `offset` | `Integer` | Query, Optional | Number of results to skip<br><br>**Default**: `0` |
 | `flightIata` | `String` | Query, Optional | IATA code of the flight |
@@ -59,11 +57,10 @@ CompletableFuture<FlightResponse> getFlightsAsync(
 ## Example Usage
 
 ```java
-String accessKey = "access_key8";
 Integer limit = 100;
 Integer offset = 0;
 
-flightsController.getFlightsAsync(accessKey, limit, offset, null, null, null, null, null, null, null, null, null, null, null).thenAccept(result -> {
+flightsController.getFlightsAsync(limit, offset, null, null, null, null, null, null, null, null, null, null, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

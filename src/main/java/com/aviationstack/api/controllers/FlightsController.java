@@ -37,7 +37,6 @@ public final class FlightsController extends BaseController {
 
     /**
      * Retrieve real-time and historical flight data.
-     * @param  accessKey  Required parameter: Your AviationStack API access key
      * @param  limit  Optional parameter: Number of results to return (max 1000)
      * @param  offset  Optional parameter: Number of results to skip
      * @param  flightIata  Optional parameter: IATA code of the flight
@@ -56,7 +55,6 @@ public final class FlightsController extends BaseController {
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
     public FlightResponse getFlights(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String flightIata,
@@ -70,14 +68,13 @@ public final class FlightsController extends BaseController {
             final String arrIcao,
             final FlightStatus2Enum flightStatus,
             final LocalDate date) throws ApiException, IOException {
-        return prepareGetFlightsRequest(accessKey, limit, offset, flightIata, flightIcao,
-                airlineIata, airlineIcao, flightNumber, depIata, depIcao, arrIata, arrIcao,
-                flightStatus, date).execute();
+        return prepareGetFlightsRequest(limit, offset, flightIata, flightIcao, airlineIata,
+                airlineIcao, flightNumber, depIata, depIcao, arrIata, arrIcao, flightStatus,
+                date).execute();
     }
 
     /**
      * Retrieve real-time and historical flight data.
-     * @param  accessKey  Required parameter: Your AviationStack API access key
      * @param  limit  Optional parameter: Number of results to return (max 1000)
      * @param  offset  Optional parameter: Number of results to skip
      * @param  flightIata  Optional parameter: IATA code of the flight
@@ -94,7 +91,6 @@ public final class FlightsController extends BaseController {
      * @return    Returns the FlightResponse response from the API call
      */
     public CompletableFuture<FlightResponse> getFlightsAsync(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String flightIata,
@@ -109,9 +105,8 @@ public final class FlightsController extends BaseController {
             final FlightStatus2Enum flightStatus,
             final LocalDate date) {
         try {
-            return prepareGetFlightsRequest(accessKey, limit, offset, flightIata, flightIcao, airlineIata,
-            airlineIcao, flightNumber, depIata, depIcao, arrIata, arrIcao, flightStatus,
-            date).executeAsync();
+            return prepareGetFlightsRequest(limit, offset, flightIata, flightIcao, airlineIata, airlineIcao,
+            flightNumber, depIata, depIcao, arrIata, arrIcao, flightStatus, date).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
@@ -121,7 +116,6 @@ public final class FlightsController extends BaseController {
      * Builds the ApiCall object for getFlights.
      */
     private ApiCall<FlightResponse, ApiException> prepareGetFlightsRequest(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String flightIata,
@@ -140,8 +134,6 @@ public final class FlightsController extends BaseController {
                 .requestBuilder(requestBuilder -> requestBuilder
                         .server(Server.ENUM_DEFAULT.value())
                         .path("/v1/flights")
-                        .queryParam(param -> param.key("access_key")
-                                .value(accessKey))
                         .queryParam(param -> param.key("limit")
                                 .value((limit != null) ? limit : 100).isRequired(false))
                         .queryParam(param -> param.key("offset")

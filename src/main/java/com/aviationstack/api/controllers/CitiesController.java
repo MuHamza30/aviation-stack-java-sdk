@@ -34,7 +34,6 @@ public final class CitiesController extends BaseController {
 
     /**
      * Retrieve city data.
-     * @param  accessKey  Required parameter: Your AviationStack API access key
      * @param  limit  Optional parameter: Number of results to return
      * @param  offset  Optional parameter: Number of results to skip
      * @param  countryCode  Optional parameter: Country code
@@ -44,17 +43,15 @@ public final class CitiesController extends BaseController {
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
     public CityResponse getCities(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String countryCode,
             final String cityName) throws ApiException, IOException {
-        return prepareGetCitiesRequest(accessKey, limit, offset, countryCode, cityName).execute();
+        return prepareGetCitiesRequest(limit, offset, countryCode, cityName).execute();
     }
 
     /**
      * Retrieve city data.
-     * @param  accessKey  Required parameter: Your AviationStack API access key
      * @param  limit  Optional parameter: Number of results to return
      * @param  offset  Optional parameter: Number of results to skip
      * @param  countryCode  Optional parameter: Country code
@@ -62,13 +59,12 @@ public final class CitiesController extends BaseController {
      * @return    Returns the CityResponse response from the API call
      */
     public CompletableFuture<CityResponse> getCitiesAsync(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String countryCode,
             final String cityName) {
         try {
-            return prepareGetCitiesRequest(accessKey, limit, offset, countryCode, cityName).executeAsync();
+            return prepareGetCitiesRequest(limit, offset, countryCode, cityName).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
@@ -78,7 +74,6 @@ public final class CitiesController extends BaseController {
      * Builds the ApiCall object for getCities.
      */
     private ApiCall<CityResponse, ApiException> prepareGetCitiesRequest(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String countryCode,
@@ -88,8 +83,6 @@ public final class CitiesController extends BaseController {
                 .requestBuilder(requestBuilder -> requestBuilder
                         .server(Server.ENUM_DEFAULT.value())
                         .path("/v1/cities")
-                        .queryParam(param -> param.key("access_key")
-                                .value(accessKey))
                         .queryParam(param -> param.key("limit")
                                 .value((limit != null) ? limit : 100).isRequired(false))
                         .queryParam(param -> param.key("offset")

@@ -25,12 +25,16 @@ You must provide credentials in the client as shown in the following code snippe
 import com.aviationstack.api.AviationstackClient;
 import com.aviationstack.api.authentication.CustomQueryAuthenticationModel;
 
-AviationstackClient client = new AviationstackClient.Builder()
-    .customQueryAuthenticationCredentials(new CustomQueryAuthenticationModel.Builder(
-            "access_key"
-        )
-        .build())
-    .build();
+public class Program {
+    public static void main(String[] args) {
+        AviationstackClient client = new AviationstackClient.Builder()
+            .customQueryAuthenticationCredentials(new CustomQueryAuthenticationModel.Builder(
+                    "access_key"
+                )
+                .build())
+            .build();
+    }
+}
 ```
 
 

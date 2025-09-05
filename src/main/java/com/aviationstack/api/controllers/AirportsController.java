@@ -34,7 +34,6 @@ public final class AirportsController extends BaseController {
 
     /**
      * Retrieve airport data.
-     * @param  accessKey  Required parameter: Your AviationStack API access key
      * @param  limit  Optional parameter: Number of results to return
      * @param  offset  Optional parameter: Number of results to skip
      * @param  iataCode  Optional parameter: IATA code of the airport
@@ -46,20 +45,18 @@ public final class AirportsController extends BaseController {
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
     public AirportResponse getAirports(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String iataCode,
             final String icaoCode,
             final String countryCode,
             final String cityName) throws ApiException, IOException {
-        return prepareGetAirportsRequest(accessKey, limit, offset, iataCode, icaoCode, countryCode,
+        return prepareGetAirportsRequest(limit, offset, iataCode, icaoCode, countryCode,
                 cityName).execute();
     }
 
     /**
      * Retrieve airport data.
-     * @param  accessKey  Required parameter: Your AviationStack API access key
      * @param  limit  Optional parameter: Number of results to return
      * @param  offset  Optional parameter: Number of results to skip
      * @param  iataCode  Optional parameter: IATA code of the airport
@@ -69,7 +66,6 @@ public final class AirportsController extends BaseController {
      * @return    Returns the AirportResponse response from the API call
      */
     public CompletableFuture<AirportResponse> getAirportsAsync(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String iataCode,
@@ -77,7 +73,7 @@ public final class AirportsController extends BaseController {
             final String countryCode,
             final String cityName) {
         try {
-            return prepareGetAirportsRequest(accessKey, limit, offset, iataCode, icaoCode, countryCode,
+            return prepareGetAirportsRequest(limit, offset, iataCode, icaoCode, countryCode,
             cityName).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
@@ -88,7 +84,6 @@ public final class AirportsController extends BaseController {
      * Builds the ApiCall object for getAirports.
      */
     private ApiCall<AirportResponse, ApiException> prepareGetAirportsRequest(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String iataCode,
@@ -100,8 +95,6 @@ public final class AirportsController extends BaseController {
                 .requestBuilder(requestBuilder -> requestBuilder
                         .server(Server.ENUM_DEFAULT.value())
                         .path("/v1/airports")
-                        .queryParam(param -> param.key("access_key")
-                                .value(accessKey))
                         .queryParam(param -> param.key("limit")
                                 .value((limit != null) ? limit : 100).isRequired(false))
                         .queryParam(param -> param.key("offset")

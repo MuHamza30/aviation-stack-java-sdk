@@ -34,7 +34,6 @@ public final class AircraftTypesController extends BaseController {
 
     /**
      * Retrieve aircraft type data.
-     * @param  accessKey  Required parameter: Your AviationStack API access key
      * @param  limit  Optional parameter: Number of results to return
      * @param  offset  Optional parameter: Number of results to skip
      * @param  iataCode  Optional parameter: IATA code of the aircraft type
@@ -43,28 +42,25 @@ public final class AircraftTypesController extends BaseController {
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
     public AircraftTypeResponse getAircraftTypes(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String iataCode) throws ApiException, IOException {
-        return prepareGetAircraftTypesRequest(accessKey, limit, offset, iataCode).execute();
+        return prepareGetAircraftTypesRequest(limit, offset, iataCode).execute();
     }
 
     /**
      * Retrieve aircraft type data.
-     * @param  accessKey  Required parameter: Your AviationStack API access key
      * @param  limit  Optional parameter: Number of results to return
      * @param  offset  Optional parameter: Number of results to skip
      * @param  iataCode  Optional parameter: IATA code of the aircraft type
      * @return    Returns the AircraftTypeResponse response from the API call
      */
     public CompletableFuture<AircraftTypeResponse> getAircraftTypesAsync(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String iataCode) {
         try {
-            return prepareGetAircraftTypesRequest(accessKey, limit, offset, iataCode).executeAsync();
+            return prepareGetAircraftTypesRequest(limit, offset, iataCode).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
@@ -74,7 +70,6 @@ public final class AircraftTypesController extends BaseController {
      * Builds the ApiCall object for getAircraftTypes.
      */
     private ApiCall<AircraftTypeResponse, ApiException> prepareGetAircraftTypesRequest(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String iataCode) {
@@ -83,8 +78,6 @@ public final class AircraftTypesController extends BaseController {
                 .requestBuilder(requestBuilder -> requestBuilder
                         .server(Server.ENUM_DEFAULT.value())
                         .path("/v1/aircraft_types")
-                        .queryParam(param -> param.key("access_key")
-                                .value(accessKey))
                         .queryParam(param -> param.key("limit")
                                 .value((limit != null) ? limit : 100).isRequired(false))
                         .queryParam(param -> param.key("offset")

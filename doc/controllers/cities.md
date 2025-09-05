@@ -17,7 +17,6 @@ Retrieve city data
 
 ```java
 CompletableFuture<CityResponse> getCitiesAsync(
-    final String accessKey,
     final Integer limit,
     final Integer offset,
     final String countryCode,
@@ -28,7 +27,6 @@ CompletableFuture<CityResponse> getCitiesAsync(
 
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `accessKey` | `String` | Query, Required | Your AviationStack API access key |
 | `limit` | `Integer` | Query, Optional | Number of results to return<br><br>**Default**: `100` |
 | `offset` | `Integer` | Query, Optional | Number of results to skip<br><br>**Default**: `0` |
 | `countryCode` | `String` | Query, Optional | Country code |
@@ -41,11 +39,10 @@ CompletableFuture<CityResponse> getCitiesAsync(
 ## Example Usage
 
 ```java
-String accessKey = "access_key8";
 Integer limit = 100;
 Integer offset = 0;
 
-citiesController.getCitiesAsync(accessKey, limit, offset, null, null).thenAccept(result -> {
+citiesController.getCitiesAsync(limit, offset, null, null).thenAccept(result -> {
     // TODO success callback handler
     System.out.println(result);
 }).exceptionally(exception -> {

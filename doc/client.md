@@ -16,14 +16,19 @@ import com.aviationstack.api.authentication.CustomQueryAuthenticationModel;
 import com.aviationstack.api.exceptions.ApiException;
 import java.io.IOException;
 
-AviationstackClient client = new AviationstackClient.Builder()
-    .httpClientConfig(configBuilder -> configBuilder
-            .timeout(0))
-    .customQueryAuthenticationCredentials(new CustomQueryAuthenticationModel.Builder(
-            "access_key"
-        )
-        .build())
-    .build();
+public class Program {
+    public static void main(String[] args) {
+        AviationstackClient client = new AviationstackClient.Builder()
+            .httpClientConfig(configBuilder -> configBuilder
+                    .timeout(0))
+            .customQueryAuthenticationCredentials(new CustomQueryAuthenticationModel.Builder(
+                    "access_key"
+                )
+                .build())
+            .build();
+
+    }
+}
 ```
 
 ## AviationstackClient Class

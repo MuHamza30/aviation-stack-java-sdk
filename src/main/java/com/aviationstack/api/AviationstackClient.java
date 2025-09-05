@@ -312,10 +312,10 @@ public final class AviationstackClient implements Configuration {
     private static String environmentMapper(Environment environment, Server server) {
         if (environment.equals(Environment.PRODUCTION)) {
             if (server.equals(Server.ENUM_DEFAULT)) {
-                return "https://api.aviationstack.com/v1";
+                return "https://api.aviationstack.com";
             }
         }
-        return "https://api.aviationstack.com/v1";
+        return "https://api.aviationstack.com";
     }
 
     /**

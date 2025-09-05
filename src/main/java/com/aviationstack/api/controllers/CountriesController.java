@@ -34,7 +34,6 @@ public final class CountriesController extends BaseController {
 
     /**
      * Retrieve country data.
-     * @param  accessKey  Required parameter: Your AviationStack API access key
      * @param  limit  Optional parameter: Number of results to return
      * @param  offset  Optional parameter: Number of results to skip
      * @param  countryCode  Optional parameter: Country code
@@ -44,18 +43,15 @@ public final class CountriesController extends BaseController {
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
     public CountryResponse getCountries(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String countryCode,
             final String countryName) throws ApiException, IOException {
-        return prepareGetCountriesRequest(accessKey, limit, offset, countryCode,
-                countryName).execute();
+        return prepareGetCountriesRequest(limit, offset, countryCode, countryName).execute();
     }
 
     /**
      * Retrieve country data.
-     * @param  accessKey  Required parameter: Your AviationStack API access key
      * @param  limit  Optional parameter: Number of results to return
      * @param  offset  Optional parameter: Number of results to skip
      * @param  countryCode  Optional parameter: Country code
@@ -63,14 +59,12 @@ public final class CountriesController extends BaseController {
      * @return    Returns the CountryResponse response from the API call
      */
     public CompletableFuture<CountryResponse> getCountriesAsync(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String countryCode,
             final String countryName) {
         try {
-            return prepareGetCountriesRequest(accessKey, limit, offset, countryCode,
-            countryName).executeAsync();
+            return prepareGetCountriesRequest(limit, offset, countryCode, countryName).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
@@ -80,7 +74,6 @@ public final class CountriesController extends BaseController {
      * Builds the ApiCall object for getCountries.
      */
     private ApiCall<CountryResponse, ApiException> prepareGetCountriesRequest(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String countryCode,
@@ -90,8 +83,6 @@ public final class CountriesController extends BaseController {
                 .requestBuilder(requestBuilder -> requestBuilder
                         .server(Server.ENUM_DEFAULT.value())
                         .path("/v1/countries")
-                        .queryParam(param -> param.key("access_key")
-                                .value(accessKey))
                         .queryParam(param -> param.key("limit")
                                 .value((limit != null) ? limit : 100).isRequired(false))
                         .queryParam(param -> param.key("offset")

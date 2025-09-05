@@ -35,7 +35,6 @@ public final class FlightSchedulesController extends BaseController {
 
     /**
      * Retrieve flight schedule information for a specific airport.
-     * @param  accessKey  Required parameter: Your AviationStack API access key
      * @param  iataCode  Required parameter: [Required] The IATA code of the airport you'd like to
      *         request data from. Example: JFK,DXB.
      * @param  type  Required parameter: [Required] Airport schedule type. Available values:
@@ -47,17 +46,15 @@ public final class FlightSchedulesController extends BaseController {
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
     public FlightScheduleResponse getFlightSchedules(
-            final String accessKey,
             final String iataCode,
             final TypeEnum type,
             final Integer limit,
             final Integer offset) throws ApiException, IOException {
-        return prepareGetFlightSchedulesRequest(accessKey, iataCode, type, limit, offset).execute();
+        return prepareGetFlightSchedulesRequest(iataCode, type, limit, offset).execute();
     }
 
     /**
      * Retrieve flight schedule information for a specific airport.
-     * @param  accessKey  Required parameter: Your AviationStack API access key
      * @param  iataCode  Required parameter: [Required] The IATA code of the airport you'd like to
      *         request data from. Example: JFK,DXB.
      * @param  type  Required parameter: [Required] Airport schedule type. Available values:
@@ -67,14 +64,12 @@ public final class FlightSchedulesController extends BaseController {
      * @return    Returns the FlightScheduleResponse response from the API call
      */
     public CompletableFuture<FlightScheduleResponse> getFlightSchedulesAsync(
-            final String accessKey,
             final String iataCode,
             final TypeEnum type,
             final Integer limit,
             final Integer offset) {
         try {
-            return prepareGetFlightSchedulesRequest(accessKey, iataCode, type, limit,
-            offset).executeAsync();
+            return prepareGetFlightSchedulesRequest(iataCode, type, limit, offset).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
@@ -84,7 +79,6 @@ public final class FlightSchedulesController extends BaseController {
      * Builds the ApiCall object for getFlightSchedules.
      */
     private ApiCall<FlightScheduleResponse, ApiException> prepareGetFlightSchedulesRequest(
-            final String accessKey,
             final String iataCode,
             final TypeEnum type,
             final Integer limit,
@@ -94,8 +88,6 @@ public final class FlightSchedulesController extends BaseController {
                 .requestBuilder(requestBuilder -> requestBuilder
                         .server(Server.ENUM_DEFAULT.value())
                         .path("/v1/flights/{iata_code}/{type}")
-                        .queryParam(param -> param.key("access_key")
-                                .value(accessKey))
                         .queryParam(param -> param.key("limit")
                                 .value((limit != null) ? limit : 100).isRequired(false))
                         .queryParam(param -> param.key("offset")

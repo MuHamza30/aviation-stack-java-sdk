@@ -34,7 +34,6 @@ public final class RoutesController extends BaseController {
 
     /**
      * Retrieve airline route information.
-     * @param  accessKey  Required parameter: Your AviationStack API access key
      * @param  limit  Optional parameter: Number of results to return
      * @param  offset  Optional parameter: Number of results to skip
      * @param  airlineIata  Optional parameter: IATA code of the airline
@@ -44,18 +43,15 @@ public final class RoutesController extends BaseController {
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
     public RouteResponse getRoutes(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String airlineIata,
             final String airlineIcao) throws ApiException, IOException {
-        return prepareGetRoutesRequest(accessKey, limit, offset, airlineIata,
-                airlineIcao).execute();
+        return prepareGetRoutesRequest(limit, offset, airlineIata, airlineIcao).execute();
     }
 
     /**
      * Retrieve airline route information.
-     * @param  accessKey  Required parameter: Your AviationStack API access key
      * @param  limit  Optional parameter: Number of results to return
      * @param  offset  Optional parameter: Number of results to skip
      * @param  airlineIata  Optional parameter: IATA code of the airline
@@ -63,14 +59,12 @@ public final class RoutesController extends BaseController {
      * @return    Returns the RouteResponse response from the API call
      */
     public CompletableFuture<RouteResponse> getRoutesAsync(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String airlineIata,
             final String airlineIcao) {
         try {
-            return prepareGetRoutesRequest(accessKey, limit, offset, airlineIata,
-            airlineIcao).executeAsync();
+            return prepareGetRoutesRequest(limit, offset, airlineIata, airlineIcao).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
         }
@@ -80,7 +74,6 @@ public final class RoutesController extends BaseController {
      * Builds the ApiCall object for getRoutes.
      */
     private ApiCall<RouteResponse, ApiException> prepareGetRoutesRequest(
-            final String accessKey,
             final Integer limit,
             final Integer offset,
             final String airlineIata,
@@ -90,8 +83,6 @@ public final class RoutesController extends BaseController {
                 .requestBuilder(requestBuilder -> requestBuilder
                         .server(Server.ENUM_DEFAULT.value())
                         .path("/v1/routes")
-                        .queryParam(param -> param.key("access_key")
-                                .value(accessKey))
                         .queryParam(param -> param.key("limit")
                                 .value((limit != null) ? limit : 100).isRequired(false))
                         .queryParam(param -> param.key("offset")
